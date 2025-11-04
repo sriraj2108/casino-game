@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casino Number Guessing Game</title>
+<style>
+  body {
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: gold;
+    margin: 0;
+  }
+
+  .casino-card {
+    background: rgba(20, 20, 20, 0.95);
+    border: 2px solid gold;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0);
+    text-align: center;
+    width: 420px;
+    transition: box-shadow 0.4s ease;
+  }
+
+  .casino-card:hover {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    color: gold;
+    letter-spacing: 2px;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .num-btn {
+    background: transparent;
+    color: gold;
+    font-size: 20px;
+    border: 1px solid gold;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .num-btn:hover {
+    color: #ff2e2e;
+    text-shadow: 0 0 12px red;
+    transform: scale(1.15);
+    border-color: #ff2e2e;
+  }
+
+  input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid gold;
+    outline: none;
+    text-align: center;
+    font-size: 18px;
+    background: transparent;
+    color: gold;
+    transition: box-shadow 0.3s ease;
+  }
+
+  input:focus {
+    box-shadow: 0 0 10px #ff2e2e;
+  }
+
+  button.guess {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: gold;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #111;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  button.guess:hover {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+  }
+
+  button.guess:active {
+    transform: scale(0.95);
+  }
+
+  #result {
+    margin-top: 25px;
+    font-size: 20px;
+  }
+
+  @media (max-width: 768px) {
+    body::after {
+      content: 'For best experience, open in Desktop Mode';
+      position: fixed;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      color: #999;
+      text-align: center;
+      font-size: 14px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="casino-card">
+    <h1>🎰 Casino Number Guessing 🎲</h1>
+    <div class="numbers">
+      <button class="num-btn" onclick="setGuess(1)">1</button>
+      <button class="num-btn" onclick="setGuess(2)">2</button>
+      <button class="num-btn" onclick="setGuess(3)">3</button>
+      <button class="num-btn" onclick="setGuess(4)">4</button>
+      <button class="num-btn" onclick="setGuess(5)">5</button>
+      <button class="num-btn" onclick="setGuess(6)">6</button>
+      <button class="num-btn" onclick="setGuess(7)">7</button>
+      <button class="num-btn" onclick="setGuess(8)">8</button>
+      <button class="num-btn" onclick="setGuess(9)">9</button>
+      <button class="num-btn" onclick="setGuess(10)">10</button>
+    </div>
+
+    <input type="number" id="playerGuess" placeholder="Enter your guess (1-10)" min="1" max="10" />
+    <br />
+    <button class="guess" onclick="makeGuess()">GUESS</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let playerGuess = 0;
+
+    function setGuess(num) {
+      const input = document.getElementById('playerGuess');
+      input.value = num;
+      input.style.boxShadow = '0 0 15px red';
+      setTimeout(() => (input.style.boxShadow = 'none'), 400);
+    }
+
+    function makeGuess() {
+      const guess = parseInt(document.getElementById('playerGuess').value);
+      const result = document.getElementById('result');
+      if (!guess || guess < 1 || guess > 10) {
+        result.innerHTML = '⚠️ Please enter a number between 1 and 10!';
+        result.style.color = 'orange';
+        return;
+      }
+      const comp = Math.floor(Math.random() * 10) + 1;
+      if (guess === comp) {
+        result.innerHTML = `🎉 You WON! Computer chose ${comp}`;
+        result.style.color = 'gold';
+      } else {
+        result.innerHTML = `😢 You LOST! Computer chose ${comp}`;
+        result.style.color = 'red';
+      }
+    }
+  </script>
+</body>
+</html>
